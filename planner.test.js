@@ -31,7 +31,7 @@ test("minutes per day and streak", () => {
 });
 test("formatting", () => {
   assert.equal(formatClock(1500), "25:00"); assert.equal(formatClock(-4), "00:00");
-  assert.equal(formatHours(95), "1h 35m"); assert.equal(formatHours(40), "40m");
+  assert.equal(formatHours(95), "1س 35د"); assert.equal(formatHours(40), "40د");
 });
 
 
