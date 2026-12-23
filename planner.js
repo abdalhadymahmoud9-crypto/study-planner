@@ -2,8 +2,8 @@
 export const SUBJECTS = ["Math", "Physics", "Chemistry", "Biology", "English", "Arabic", "History", "Programming", "Artificial Intelligence", "Other"];
 export function cleanSubject(s) {
   const v = String(s ?? "").trim().replace(/\s+/g, " ");
-  if (!v) throw new Error("Pick a subject");
-  if (v.length > 30) throw new Error("Subject name is too long (30 max)");
+  if (!v) throw new Error("اختار المادة");
+  if (v.length > 30) throw new Error("اسم المادة طويل (٣٠ حرف كحد أقصى)");
   return v;
 }
 export function mergeSubjects(custom = []) {
@@ -15,8 +15,8 @@ export function mergeSubjects(custom = []) {
 export function addSession(list, { subject, minutes, date, taskId = null }) {
   const m = Math.round(Number(minutes));
   subject = cleanSubject(subject);
-  if (!Number.isFinite(m) || m <= 0 || m > 600) throw new Error("Minutes must be 1-600");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Bad date");
+  if (!Number.isFinite(m) || m <= 0 || m > 600) throw new Error("الدقايق لازم تكون من ١ لـ ٦٠٠");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("التاريخ مش مظبوط");
   return [...list, { id: `${date}-${list.length}-${m}`, subject, minutes: m, date, ...(taskId ? { taskId } : {}) }];
 }
 
@@ -57,7 +57,7 @@ export function formatClock(totalSeconds) {
 
 export function formatHours(minutes) {
   const h = Math.floor(minutes / 60), m = minutes % 60;
-  return h ? `${h}h ${m}m` : `${m}m`;
+  return h ? `${h}س ${m}د` : `${m}د`;
 }
 
 // Weekly plan: target minutes per subject vs what was actually logged in the given week.
@@ -74,12 +74,12 @@ export function weekProgress(list, dates, goals, subjects = SUBJECTS) {
 // ---- tasks (each task can be focused on; sessions link back by taskId)
 export function addTask(tasks, { title, subject, estimate, due }) {
   const t = String(title || "").trim();
-  if (!t) throw new Error("Task needs a title");
-  if (t.length > 120) throw new Error("Title is too long");
+  if (!t) throw new Error("المهمة محتاجة اسم");
+  if (t.length > 120) throw new Error("الاسم طويل أوي");
   subject = cleanSubject(subject);
   const est = Math.round(Number(estimate) || 0);
-  if (est < 0 || est > 50) throw new Error("Estimate must be 0-50 sessions");
-  if (due && !/^\d{4}-\d{2}-\d{2}$/.test(due)) throw new Error("Bad date");
+  if (est < 0 || est > 50) throw new Error("عدد الجلسات من ٠ لـ ٥٠");
+  if (due && !/^\d{4}-\d{2}-\d{2}$/.test(due)) throw new Error("التاريخ مش مظبوط");
   const n = tasks.reduce((m, x) => Math.max(m, Number(x.id.slice(1)) || 0), 0) + 1;
   return [...tasks, { id: "t" + n, title: t, subject, estimate: est, due: due || "", done: false }];
 }
